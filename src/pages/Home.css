@@ -1,0 +1,90 @@
+.home-page {
+  padding-bottom: var(--space-l);
+}
+
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 var(--space-m);
+  background: linear-gradient(135deg, var(--color-yellow-solar) 0%, var(--color-pink-soft) 100%);
+  color: var(--color-black);
+}
+
+.hero-title {
+  font-size: 4rem;
+  margin-bottom: var(--space-s);
+}
+
+.hero-subtitle {
+  font-size: 1.5rem;
+  max-width: 800px;
+  margin-bottom: var(--space-m);
+}
+
+.hero-ctas {
+  display: flex;
+  gap: var(--space-s);
+}
+
+.btn {
+  padding: var(--space-s) var(--space-m);
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.btn-primary {
+  background: var(--color-blue-sparkling);
+  color: white;
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--color-black);
+}
+
+.usp-section {
+  padding: var(--space-l) var(--space-m);
+}
+
+.usp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-m);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.usp-card {
+  padding: var(--space-m);
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+.usp-card h3 {
+  color: var(--color-blue-sparkling);
+  margin-bottom: var(--space-s);
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+  .hero-ctas {
+    flex-direction: column;
+  }
+}

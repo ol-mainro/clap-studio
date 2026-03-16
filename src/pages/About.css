@@ -1,0 +1,77 @@
+.about-page {
+  padding: var(--space-l) var(--space-m);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-header {
+  text-align: center;
+  margin-bottom: var(--space-l);
+}
+
+.about-header h1 {
+  font-size: 3.5rem;
+  color: var(--color-blue-sparkling);
+  margin-bottom: var(--space-s);
+}
+
+.about-header p {
+  font-size: 1.2rem;
+  color: var(--color-black);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-l);
+  align-items: center;
+  margin-bottom: var(--space-l);
+}
+
+.about-content p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: var(--space-m);
+}
+
+.image-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--color-pink-soft);
+  border-radius: 50% 20% 50% 20%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-black);
+}
+
+.mission-statement {
+  background: rgba(255, 210, 0, 0.1);
+  padding: var(--space-l);
+  border-radius: 30px;
+  text-align: center;
+}
+
+.mission-statement h2 {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-s);
+}
+
+.mission-statement blockquote {
+  font-size: 1.5rem;
+  font-style: italic;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-image {
+    order: -1;
+  }
+}
