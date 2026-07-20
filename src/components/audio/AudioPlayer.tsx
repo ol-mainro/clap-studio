@@ -30,6 +30,14 @@ export const AudioPlayer = () => {
     }
   };
 
+  const handleSeekTouchEnd = () => {
+    setSeeking(false);
+    const el = playerRef.current;
+    if (el && el.duration) {
+      el.currentTime = played * el.duration;
+    }
+  };
+
   const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     if (!seeking) {
       const el = e.currentTarget;
@@ -59,6 +67,8 @@ export const AudioPlayer = () => {
             onMouseDown={handleSeekMouseDown}
             onChange={handleSeekChange}
             onMouseUp={handleSeekMouseUp}
+            onTouchStart={handleSeekMouseDown}
+            onTouchEnd={handleSeekTouchEnd}
           />
         </div>
 
