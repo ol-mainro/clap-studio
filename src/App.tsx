@@ -5,6 +5,7 @@ import { Services } from './pages/Services';
 import { About } from './pages/About';
 import { Portfolio } from './pages/Portfolio';
 import { Contact } from './pages/Contact';
+import { Conjugarium } from './pages/Conjugarium';
 import { AudioProvider } from './context/AudioContext';
 import { AudioPlayer } from './components/audio/AudioPlayer';
 
@@ -19,6 +20,7 @@ function App() {
             <Route path='/portfolio' element={<Portfolio />} />
             <Route path='/about' element={<About />} />
             <Route path='/contact' element={<Contact />} />
+            <Route path='/conjugarium' element={<Conjugarium />} />
             <Route path='*' element={<Home />} />
           </Routes>
         </Layout>
