@@ -1,73 +1,20 @@
 import { motion } from 'framer-motion';
 import { Play, Pause, MusicNote } from '@phosphor-icons/react';
 import { useAudio } from '../context/AudioContext';
+import { trackNames } from '../data/trackNames';
 import type { Project } from '../data/projects';
 import './Conjugarium.css';
 
 const episodes: Project[] = [
-  {
-    id: 'conj-0',
-    title: 'Introduction',
-    category: 'Contes',
-    description: 'Bienvenue au Conjugarium ! Le point de départ de notre épopée sonore pour dompter les verbes.',
-    audioUrl: '/audio/Conjugarium - 0 - Introduction.m4a',
-  },
-  {
-    id: 'conj-1',
-    title: 'Mme Javel',
-    category: 'Contes',
-    description: 'Rencontrez Mme Javel, un personnage haut en couleurs qui rend les règles de français inoubliables.',
-    audioUrl: '/audio/Conjugarium - 1 - Mme Javel_ok .m4a',
-  },
-  {
-    id: 'conj-2',
-    title: 'Justine Chandelle',
-    category: 'Contes',
-    description: 'Justine vous éclaire sur les mystères du futur. Une leçon de conjugaison qui brille par son humour.',
-    audioUrl: '/audio/Conjugarium - 2 - Justine chandelle.m4a',
-  },
-  {
-    id: 'conj-3',
-    title: 'Gaby',
-    category: 'Contes',
-    description: 'Gaby entre en scène et bouscule les règles avec style.',
-    audioUrl: '/audio/Conjugarium - 3 - Gaby.m4a',
-  },
-  {
-    id: 'conj-3b',
-    title: 'Intermède',
-    category: 'Contes',
-    description: 'Une pause musicale au cœur de l\'aventure.',
-    audioUrl: '/audio/Conjugarium - 3b - Intermède.m4a',
-  },
-  {
-    id: 'conj-4',
-    title: 'Big Et et Mr A',
-    category: 'Contes',
-    description: 'La rencontre entre deux forces grammaticales opposées.',
-    audioUrl: '/audio/Conjugarium - 4 - Big Et et Mr A.m4a',
-  },
-  {
-    id: 'conj-5',
-    title: 'Sœurs Miroirs',
-    category: 'Contes',
-    description: 'Le reflet des verbes irréguliers à travers deux personnages mystérieux.',
-    audioUrl: '/audio/Conjugarium - 5 -Sœurs Miroirs.m4a',
-  },
-  {
-    id: 'conj-6',
-    title: 'Raoul',
-    category: 'Contes',
-    description: 'Raoul, le gardien du présent, révèle les secrets de la conjugaison.',
-    audioUrl: '/audio/Conjugarium - 6 - Raoul.m4a',
-  },
-  {
-    id: 'conj-7',
-    title: 'Conclusion',
-    category: 'Contes',
-    description: 'Le voyage s\'achève. Les verbes sont domptés.',
-    audioUrl: '/audio/Conjugarium - 7 - Conclusion.m4a',
-  },
+  { id: 'conj-0', title: 'Introduction', category: 'Contes', description: '', audioUrl: '/audio/Chap 0 -  Introduction.mp3' },
+  { id: 'conj-1', title: 'Mme Javel', category: 'Contes', description: '', audioUrl: '/audio/Chap 1 - Mme Javel.mp3' },
+  { id: 'conj-2', title: 'Justin Chandelle', category: 'Contes', description: '', audioUrl: '/audio/Chap 2 - Justin Chandelle.mp3' },
+  { id: 'conj-3', title: 'Gaby', category: 'Contes', description: '', audioUrl: '/audio/Chap 3 - Gaby.mp3' },
+  { id: 'conj-3b', title: 'Intermède', category: 'Contes', description: '', audioUrl: '/audio/Chap 3b - Intermède.mp3' },
+  { id: 'conj-4', title: 'Big E et Mister A', category: 'Contes', description: '', audioUrl: '/audio/Chap 4 - Big E et Mister A.mp3' },
+  { id: 'conj-5', title: 'Sœurs Miroir', category: 'Contes', description: '', audioUrl: '/audio/Chap 5 - Sœurs Miroir.mp3' },
+  { id: 'conj-6', title: 'Raoul', category: 'Contes', description: '', audioUrl: '/audio/Chap 6 - Raoul.mp3' },
+  { id: 'conj-7', title: 'Conclusion', category: 'Contes', description: '', audioUrl: '/audio/Chap 7 - Conclusion.mp3' },
 ];
 
 export const Conjugarium = () => {
@@ -92,6 +39,7 @@ export const Conjugarium = () => {
           {episodes.map((ep, index) => {
             const isActive = currentTrack?.id === ep.id;
             const isCurrentlyPlaying = isActive && isPlaying;
+            const meta = trackNames[ep.audioUrl];
 
             return (
               <motion.li
@@ -114,8 +62,8 @@ export const Conjugarium = () => {
                 </div>
 
                 <div className="episode-info">
-                  <h3 className="episode-title">{ep.title}</h3>
-                  <p className="episode-description">{ep.description}</p>
+                  <h3 className="episode-title">{meta?.title ?? ep.title}</h3>
+                  {meta?.description && <p className="episode-description">{meta.description}</p>}
                 </div>
 
                 <button

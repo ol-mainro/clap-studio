@@ -10,7 +10,7 @@ export const AudioPlayer = () => {
   const [played, setPlayed] = useState(0);
   const [volume, setVolume] = useState(0.8);
   const [seeking, setSeeking] = useState(false);
-  const playerRef = useRef<any>(null);
+  const playerRef = useRef<HTMLVideoElement>(null);
 
   if (!currentTrack) return null;
 
@@ -24,20 +24,26 @@ export const AudioPlayer = () => {
 
   const handleSeekMouseUp = (e: React.MouseEvent<HTMLInputElement>) => {
     setSeeking(false);
-    playerRef.current?.seekTo(parseFloat((e.target as HTMLInputElement).value));
+    const el = playerRef.current;
+    if (el && el.duration) {
+      el.currentTime = parseFloat((e.target as HTMLInputElement).value) * el.duration;
+    }
   };
 
-  const handleProgress = (state: { played: number }) => {
+  const handleTimeUpdate = (e: React.SyntheticEvent<HTMLVideoElement>) => {
     if (!seeking) {
-      setPlayed(state.played);
+      const el = e.currentTarget;
+      if (el.duration) {
+        setPlayed(el.currentTime / el.duration);
+      }
     }
   };
 
   return (
     <div className='audio-player-fixed'>
       <div className='player-content'>
-        <div className='track-info'>
-          <h4 className='player-title'>{trackNames[currentTrack.audioUrl] ?? currentTrack.title}</h4>
+        <div className='track-info' onClick={togglePlay} style={{ cursor: 'pointer' }}>
+          <h4 className='player-title'>{trackNames[currentTrack.audioUrl]?.title ?? currentTrack.title}</h4>
           <span className='player-category'>{currentTrack.category}</span>
         </div>
 
@@ -45,8 +51,8 @@ export const AudioPlayer = () => {
           <button className='play-pause-btn' onClick={togglePlay} aria-label={isPlaying ? 'Pause' : 'Play'}>
             {isPlaying ? <Pause size={32} weight='fill' /> : <Play size={32} weight='fill' />}
           </button>
-          
-          <input 
+
+          <input
             className='progress-slider'
             type='range' min={0} max={0.999999} step='any'
             value={played}
@@ -58,11 +64,11 @@ export const AudioPlayer = () => {
 
         <div className='volume-controls'>
           {volume === 0 ? <SpeakerSlash size={24} /> : volume < 0.5 ? <SpeakerLow size={24} /> : <SpeakerHigh size={24} />}
-          <input 
+          <input
             className='volume-slider'
-            type='range' min={0} max={1} step='any' 
-            value={volume} 
-            onChange={(e) => setVolume(parseFloat(e.target.value))} 
+            type='range' min={0} max={1} step='any'
+            value={volume}
+            onChange={(e) => setVolume(parseFloat(e.target.value))}
           />
         </div>
 
@@ -73,10 +79,10 @@ export const AudioPlayer = () => {
 
       <ReactPlayer
         ref={playerRef}
-        url={currentTrack.audioUrl}
+        src={currentTrack.audioUrl}
         playing={isPlaying}
         volume={volume}
-        onProgress={handleProgress}
+        onTimeUpdate={handleTimeUpdate}
         onEnded={() => pauseTrack()}
         width='0'
         height='0'
