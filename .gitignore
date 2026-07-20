@@ -12,6 +12,13 @@ dist
 dist-ssr
 *.local
 
+# Assets servis depuis GCS — ne pas versionner
+public/audio/
+public/images/
+
+# Firebase
+.firebase/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
