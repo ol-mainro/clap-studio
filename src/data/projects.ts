@@ -14,7 +14,7 @@ export const projects: Project[] = [
     category: 'Contes',
     description: 'Apprivoiser les verbes par l\u2019aventure sonore. (Ludique / Entraînant)',
     thumbnail: '/images/conjugarium.avif',
-    audioUrl: '/audio/Conjugarium - 0 - Introduction.m4a'
+    audioUrl: '/audio/Chap 0 -  Introduction.mp3'
   },
   {
     id: 'surhumains',
@@ -22,7 +22,7 @@ export const projects: Project[] = [
     category: 'Podcasts',
     description: 'Documentaire sonore sur les capacités extraordinaires de l\u2019humain. (Immersif / Organique)',
     thumbnail: '/images/surhumains.avif',
-    audioUrl: 'https://soundcloud.com/clapeditions/surhumains-extrait'
+    audioUrl: '/audio/Smiloo présente les éoliennes.mp3'
   },
   {
     id: 'affabulapolis',
@@ -46,13 +46,13 @@ export const projects: Project[] = [
     category: 'Contes',
     description: 'Éveil et découverte du monde pour les petits. (Doux / Voyage)',
     thumbnail: '/images/mini-max.avif',
-    audioUrl: 'https://soundcloud.com/clapeditions/mini-max-extrait'
+    audioUrl: '/audio/Chap 2 - Justin Chandelle.mp3'
   },
   {
     id: 'comment-sait-on',
     title: 'Comment sait-on ?',
     category: 'Institutionnel',
     description: 'La vulgarisation scientifique par le son. (Clair / Stimulant)',
-    audioUrl: 'https://soundcloud.com/clapeditions/comment-sait-on-extrait'
+    audioUrl: '/audio/Chap 2 - Justin Chandelle.mp3'
   }
 ];

@@ -2,6 +2,7 @@ import { useState, useRef } from 'react';
 import ReactPlayer from 'react-player';
 import { Play, Pause, X, SpeakerHigh, SpeakerLow, SpeakerSlash } from '@phosphor-icons/react';
 import { useAudio } from '../../context/AudioContext';
+import { trackNames } from '../../data/trackNames';
 import './AudioPlayer.css';
 
 export const AudioPlayer = () => {
@@ -36,7 +37,7 @@ export const AudioPlayer = () => {
     <div className='audio-player-fixed'>
       <div className='player-content'>
         <div className='track-info'>
-          <h4 className='player-title'>{currentTrack.title}</h4>
+          <h4 className='player-title'>{trackNames[currentTrack.audioUrl] ?? currentTrack.title}</h4>
           <span className='player-category'>{currentTrack.category}</span>
         </div>
 
@@ -70,13 +71,11 @@ export const AudioPlayer = () => {
         </button>
       </div>
 
-      {/* @ts-ignore */}
       <ReactPlayer
         ref={playerRef}
-        src={currentTrack.audioUrl}
+        url={currentTrack.audioUrl}
         playing={isPlaying}
         volume={volume}
-        /* @ts-ignore */
         onProgress={handleProgress}
         onEnded={() => pauseTrack()}
         width='0'
