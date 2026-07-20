@@ -43,9 +43,7 @@ export const About = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <div className='image-placeholder'>
-            <span>Illustration Marie Dortier</span>
-          </div>
+          <img src='/images/about-team.png' alt='Claire Rigaud et Marie Dortier - Clap Studio' className='team-portrait' />
         </motion.div>
       </div>
 

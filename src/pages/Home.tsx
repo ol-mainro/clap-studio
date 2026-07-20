@@ -5,7 +5,7 @@ import './Home.css';
 export const Home = () => {
   return (
     <div className='home-page'>
-      <motion.section 
+      <motion.section
         className='hero'
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -13,17 +13,17 @@ export const Home = () => {
       >
         <h1 className='hero-title'>Donner une voix à l’imaginaire.</h1>
         <p className='hero-subtitle'>
-          Clap Studio conçoit et produit des univers sonores immersifs pour la jeunesse. 
+          Clap Studio conçoit et produit des univers sonores immersifs pour la jeunesse.
           De l'écriture au mixage, nous transformons vos récits en expériences audio inoubliables.
         </p>
         <div className='hero-ctas'>
-          <a href='#portfolio' className='btn btn-primary'>Écouter nos créations</a>
-          <a href='#contact' className='btn btn-secondary'>Nous confier votre projet</a>
+          <a href='portfolio' className='btn btn-primary'>Écouter nos créations</a>
+          <a href='contact' className='btn btn-secondary'>Nous confier votre projet</a>
         </div>
       </motion.section>
 
       <section className='usp-section'>
-        <motion.div 
+        <motion.div
           className='usp-grid'
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}

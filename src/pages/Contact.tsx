@@ -1,9 +1,10 @@
 import { useForm, ValidationError } from '@formspree/react';
 import { motion } from 'framer-motion';
+import { config } from '../config';
 import './Contact.css';
 
 export const Contact = () => {
-  const [state, handleSubmit] = useForm('placeholder'); // Replace with actual ID later
+  const [state, handleSubmit] = useForm(config.formspreeId);
 
   if (state.succeeded) {
     return (
