@@ -46,11 +46,13 @@
 }
 
 .auth-heading {
-  font-family: 'Gaegu', cursive;
-  font-size: clamp(2.2rem, 5vw, 2.9rem);
+  font-family: 'Avenir Heavy', 'Lexend', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
   color: #ffffff;
   margin: 0.75rem 0;
-  line-height: 1.1;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .auth-description {
@@ -202,10 +204,12 @@
 }
 
 .project-title {
-  font-family: 'Gaegu', cursive;
-  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-family: 'Avenir Heavy', 'Lexend', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
   color: #ffffff;
-  line-height: 1;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .project-desc {
@@ -250,10 +254,12 @@
 }
 
 .zip-banner-title {
-  font-family: 'Gaegu', cursive;
-  font-size: 1.6rem;
+  font-family: 'Avenir Heavy', 'Lexend', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
   color: #ffffff;
   margin-bottom: 0.25rem;
+  letter-spacing: -0.01em;
 }
 
 .zip-banner-subtitle {
