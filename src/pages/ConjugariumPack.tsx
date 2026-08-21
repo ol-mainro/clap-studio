@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import {
   LockKey,
   DownloadSimple,
@@ -10,16 +10,20 @@ import {
   CheckCircle,
   SignOut,
   FolderSimple,
-  FileAudio,
   Key,
 } from '@phosphor-icons/react';
 import { validatePackPassword } from '../config/passwords';
 import { PACK_TRACKS, PACK_ZIP_URL, PACK_ZIP_SIZE } from '../data/conjugariumPackData';
 import { useAudio } from '../context/AudioContext';
+import { WaveDrips } from '../components/WaveDrips';
 import type { Project } from '../data/projects';
 import './ConjugariumPack.css';
 
 const AUTH_STORAGE_KEY = 'conjugarium_pack_unlocked';
+
+const ClapLogo = ({ size = 90 }: { size?: number }) => (
+  <img src="/images/clap-logo.png" alt="Clap !" width={size} height={size} style={{ display: 'block' }} />
+);
 
 export const ConjugariumPack = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -45,7 +49,7 @@ export const ConjugariumPack = () => {
       setErrorMsg('');
       sessionStorage.setItem(AUTH_STORAGE_KEY, 'true');
     } else {
-      setErrorMsg('Mot de passe incorrect. Veuillez réespérer ou contacter l\'administrateur.');
+      setErrorMsg('Mot de passe incorrect. Veuillez réessayer ou contacter l’administrateur.');
     }
   };
 
@@ -70,161 +74,144 @@ export const ConjugariumPack = () => {
   const categories = ['Tous', 'Version Intégrale', 'Chansons', 'Conte'];
 
   return (
-    <div className="pack-page">
-      <AnimatePresence mode="wait">
-        {!isAuthenticated ? (
-          // ================= LOCKED AUTH GATE =================
-          <motion.div
-            key="auth-gate"
-            className="auth-container"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ duration: 0.3 }}
-          >
+    <div className="pack-page-root">
+      {/* ── Header ── */}
+      <header className="site-header">
+        <Link to="/" style={{ textDecoration: 'none' }}>
+          <ClapLogo size={90} />
+        </Link>
+        <p className="site-tagline">
+          Aventures audio & podcasts<br />
+          <span className="site-tagline-accent">pour les enfants</span>
+        </p>
+      </header>
+
+      <WaveDrips color="#0D1B2E" bgColor="#FFFFFF" />
+
+      {/* ── Content Section (Navy #0D1B2E) ── */}
+      <main className="content-section">
+        <div className="content-inner">
+          {!isAuthenticated ? (
+            // ================= LOCKED AUTH GATE =================
             <div className="auth-card">
-              <div className="auth-icon-wrapper">
-                <LockKey size={48} weight="duotone" className="auth-lock-icon" />
+              <div className="auth-icon-circle">
+                <LockKey size={40} weight="fill" />
               </div>
-              <span className="auth-badge">Espace Privé</span>
-              <h1 className="auth-title">Pack MP3 - Le Conjugarium</h1>
-              <p className="auth-subtitle">
-                Cet espace est réservé au téléchargement et à l’écoute du pack complet des pistes audio du Conjugarium.
+              <span className="project-badge">Espace Privé</span>
+              <h1 className="auth-heading">Pack MP3 — Le Conjugarium</h1>
+              <p className="auth-description">
+                Cet espace est réservé au téléchargement du pack audio complet et à l’écoute des pistes du Conjugarium.
               </p>
 
-              <form onSubmit={handleLogin} className="auth-form">
-                <div className="input-field-container">
-                  <Key size={20} className="input-icon" />
+              <form onSubmit={handleLogin} className="auth-form-minisite">
+                <div className="auth-input-wrapper">
+                  <Key size={20} className="auth-key-icon" />
                   <input
                     type="password"
-                    placeholder="Saisissez votre mot de passe d'accès"
+                    placeholder="Entrez votre mot de passe d'accès"
                     value={passwordInput}
                     onChange={(e) => {
                       setPasswordInput(e.target.value);
                       if (errorMsg) setErrorMsg('');
                     }}
-                    className="auth-input"
+                    className="auth-input-field"
                     autoFocus
                   />
                 </div>
 
-                {errorMsg && (
-                  <motion.p
-                    className="auth-error"
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                  >
-                    {errorMsg}
-                  </motion.p>
-                )}
+                {errorMsg && <p className="auth-error-msg">{errorMsg}</p>}
 
-                <button type="submit" className="auth-submit-btn">
-                  Accéder à l'explorateur
+                <button type="submit" className="auth-button">
+                  Déverrouiller l'accès
                 </button>
               </form>
 
-              <div className="auth-footer-note">
-                <p>💡 Mot de passe modifiable à tout moment dans la configuration du site.</p>
+              <div className="auth-back-link">
+                <Link to="/conjugarium">← Retour à la page Le Conjugarium</Link>
               </div>
             </div>
-          </motion.div>
-        ) : (
-          // ================= UNLOCKED EXPLORER =================
-          <motion.div
-            key="pack-explorer"
-            className="explorer-container"
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.3 }}
-          >
-            <header className="explorer-header">
-              <div className="explorer-header-info">
-                <div className="explorer-badges">
-                  <span className="badge-tag">Clap ! Studio</span>
-                  <span className="badge-status">
-                    <CheckCircle size={14} weight="fill" /> Accès Autorisé
-                  </span>
+          ) : (
+            // ================= UNLOCKED EXPLORER =================
+            <>
+              <div className="project-hero">
+                <img
+                  src="/images/pochette-carre.jpeg"
+                  alt="Le Conjugarium — couverture"
+                  className="project-cover"
+                />
+                <div className="project-info">
+                  <div className="hero-top-badges">
+                    <span className="project-badge">Pack MP3 Exclusif</span>
+                    <span className="auth-verified-badge">
+                      <CheckCircle size={14} weight="fill" /> Accès Autorisé
+                    </span>
+                    <button onClick={handleLogout} className="logout-button" title="Verrouiller la session">
+                      <SignOut size={16} /> Déconnexion
+                    </button>
+                  </div>
+                  <h1 className="project-title">Pack MP3 — Le Conjugarium</h1>
+                  <p className="project-desc">
+                    Téléchargez l'intégralité du pack (17 fichiers MP3) ou explorez, écoutez et téléchargez chaque titre individuellement.
+                  </p>
                 </div>
-                <h1 className="explorer-title">Explorateur Pack MP3</h1>
-                <p className="explorer-subtitle">
-                  Téléchargez l'intégralité de l'archive ZIP ou parcourez et écoutez chaque fichier MP3 individuellement.
-                </p>
               </div>
 
-              <button onClick={handleLogout} className="logout-btn" title="Verrouiller l'accès">
-                <SignOut size={18} />
-                <span>Déconnexion</span>
-              </button>
-            </header>
-
-            {/* HERO ZIP DOWNLOAD CARD */}
-            <div className="zip-hero-card">
-              <div className="zip-hero-content">
-                <div className="zip-hero-icon">
-                  <FolderSimple size={52} weight="duotone" />
-                </div>
-                <div className="zip-hero-details">
-                  <h2>Archive Complète MP3 (.ZIP)</h2>
-                  <p>
-                    Contient l'ensemble des 17 pistes audio : Le conte au complet, toutes les chansons et la version intégrale.
-                  </p>
-                  <div className="zip-meta-pills">
-                    <span className="pill">Taille : {PACK_ZIP_SIZE}</span>
-                    <span className="pill">17 Fichiers MP3</span>
-                    <span className="pill">Haute Qualité (320 kbps)</span>
+              {/* ── ZIP HERO CARD ── */}
+              <div className="zip-banner-card">
+                <div className="zip-banner-left">
+                  <div className="zip-banner-icon">
+                    <FolderSimple size={44} weight="fill" />
+                  </div>
+                  <div>
+                    <h3 className="zip-banner-title">Archive Complète MP3 (.ZIP)</h3>
+                    <p className="zip-banner-subtitle">
+                      17 pistes audio haute fidélité (conte intégral, chapitres & chansons).
+                    </p>
                   </div>
                 </div>
+
+                <a
+                  href={PACK_ZIP_URL}
+                  download="conjugarium-pack-mp3.zip"
+                  className="download-link download-link--large"
+                >
+                  <DownloadSimple size={22} weight="bold" />
+                  <span>Télécharger tout le Pack ({PACK_ZIP_SIZE})</span>
+                </a>
               </div>
 
-              <a
-                href={PACK_ZIP_URL}
-                download="conjugarium-pack-mp3.zip"
-                className="zip-download-btn"
-              >
-                <DownloadSimple size={24} weight="bold" />
-                <span>Télécharger le Pack Complet ({PACK_ZIP_SIZE})</span>
-              </a>
-            </div>
+              {/* ── CONTROLS: SEARCH & CATEGORIES ── */}
+              <div className="explorer-controls-bar">
+                <div className="search-box">
+                  <MagnifyingGlass size={18} className="search-icon" />
+                  <input
+                    type="text"
+                    placeholder="Rechercher une chanson, un conte, un verbe..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="search-input-field"
+                  />
+                </div>
 
-            {/* CONTROLS BAR: SEARCH & CATEGORY FILTERS */}
-            <div className="explorer-controls">
-              <div className="search-bar">
-                <MagnifyingGlass size={20} className="search-icon" />
-                <input
-                  type="text"
-                  placeholder="Rechercher une chanson, un conte, un personnage..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="search-input"
-                />
+                <div className="category-pill-group">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat}
+                      onClick={() => setSelectedCategory(cat)}
+                      className={`cat-pill ${selectedCategory === cat ? 'cat-pill--active' : ''}`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="category-filters">
-                {categories.map((cat) => (
-                  <button
-                    key={cat}
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`filter-chip ${selectedCategory === cat ? 'filter-chip--active' : ''}`}
-                  >
-                    {cat}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* TRACK LIST EXPLORER */}
-            <div className="tracks-explorer">
-              <div className="tracks-header-count">
-                <span>{filteredTracks.length} fichier(s) disponible(s)</span>
-              </div>
-
-              <ul className="tracks-list">
+              {/* ── TRACKS PLAYLIST ── */}
+              <ul className="playlist">
                 {filteredTracks.map((track, idx) => {
                   const isActive = currentTrack?.id === track.id;
-                  const isCurrentlyPlaying = isActive && isPlaying;
+                  const playing = isActive && isPlaying;
 
-                  // Map to Project interface for AudioContext player
                   const projectTrack: Project = {
                     id: track.id,
                     title: track.title,
@@ -234,71 +221,101 @@ export const ConjugariumPack = () => {
                   };
 
                   return (
-                    <motion.li
+                    <li
                       key={track.id}
-                      className={`track-item ${isActive ? 'track-item--active' : ''}`}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.03, duration: 0.2 }}
+                      className={`playlist-row${isActive ? ' playlist-row--active' : ''}`}
                     >
-                      <div className="track-icon-col">
-                        <FileAudio size={24} className="track-file-icon" />
-                      </div>
-
-                      <div className="track-info-col">
-                        <div className="track-title-row">
-                          <h3 className="track-title">{track.title}</h3>
-                          <span className="track-category-tag">{track.category}</span>
-                        </div>
-                        {track.character && (
-                          <p className="track-character">{track.character}</p>
+                      <div className="row-num">
+                        {isActive ? (
+                          <MusicNote size={18} weight="fill" className={playing ? 'icon-pulse' : ''} />
+                        ) : (
+                          <span>{idx + 1}</span>
                         )}
-                        <div className="track-meta">
-                          <span>{track.sizeMB} Mo</span>
-                          <span>•</span>
-                          <span>Format MP3</span>
-                        </div>
                       </div>
 
-                      <div className="track-actions-col">
+                      <div className="row-info">
+                        <div className="row-title-row">
+                          <span className="row-title">{track.title}</span>
+                          <span className="row-badge">{track.category}</span>
+                        </div>
+                        <span className="row-desc">
+                          {track.character ? `${track.character} • ` : ''}{track.sizeMB} Mo • MP3
+                        </span>
+                      </div>
+
+                      <div className="row-actions-group">
                         <button
+                          className="row-play-btn"
                           onClick={() => playTrack(projectTrack)}
-                          className={`play-btn ${isCurrentlyPlaying ? 'play-btn--playing' : ''}`}
-                          title={isCurrentlyPlaying ? 'Pause' : 'Écouter'}
+                          aria-label={playing ? `Pause — ${track.title}` : `Écouter — ${track.title}`}
+                          title={playing ? 'Pause' : 'Écouter'}
                         >
-                          {isCurrentlyPlaying ? (
-                            <Pause size={20} weight="fill" />
+                          {playing ? (
+                            <Pause size={22} weight="fill" />
                           ) : (
-                            <Play size={20} weight="fill" />
+                            <Play size={22} weight="fill" />
                           )}
-                          <span>{isCurrentlyPlaying ? 'Pause' : 'Écouter'}</span>
                         </button>
 
                         <a
                           href={track.audioUrl}
                           download={track.downloadFilename}
-                          className="single-download-btn"
+                          className="row-download-btn"
                           title={`Télécharger ${track.title}`}
                         >
-                          <DownloadSimple size={20} />
-                          <span>Télécharger</span>
+                          <DownloadSimple size={20} weight="bold" />
                         </a>
                       </div>
-                    </motion.li>
+                    </li>
                   );
                 })}
-
-                {filteredTracks.length === 0 && (
-                  <div className="empty-results">
-                    <MusicNote size={40} weight="thin" />
-                    <p>Aucun fichier audio ne correspond à votre recherche.</p>
-                  </div>
-                )}
               </ul>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+              {filteredTracks.length === 0 && (
+                <div className="empty-state">
+                  <p>Aucun fichier ne correspond à votre recherche.</p>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </main>
+
+      <WaveDrips color="#FFFFFF" bgColor="#0D1B2E" />
+
+      {/* ── About Section ── */}
+      <section className="about-section">
+        <div className="about-inner">
+          <h2 className="about-title">
+            La Conjugaison en <span className="about-highlight">BD</span><br />
+            et en Musique&nbsp;!
+          </h2>
+          <p className="about-text">
+            Vous avez remarqué comme les enfants retiennent facilement les chansons qu'ils aiment&nbsp;? Et si la conjugaison devenait aussi simple et amusante à mémoriser&nbsp;?
+          </p>
+          <p className="about-text">
+            C'est exactement ce que propose <strong>Bienvenue au Conjugarium</strong>, une bande dessinée qui révolutionne l'apprentissage des conjugaisons à travers un conte musical rempli d'humour et de fantaisie.
+          </p>
+          <p className="about-text">
+            Imaginez un univers décalé, un peu à la manière de <em>Charlie et la chocolaterie</em>, où vous visiterez une fabrique extraordinaire&nbsp;: le Conjugarium. Avec Bertille, Nono et Ali, vous découvrirez un monde fascinant où la conjugaison est une affaire de musique&nbsp;!
+          </p>
+          <p className="about-text">
+            Le résultat&nbsp;? Une méthode irrésistible qui permet de maîtriser ces redoutables conjugaisons, une bonne fois pour toutes&nbsp;!
+          </p>
+        </div>
+      </section>
+
+      <WaveDrips color="#FFD100" bgColor="#FFFFFF" />
+
+      {/* ── Footer ── */}
+      <footer className="site-footer">
+        <ClapLogo size={72} />
+        <p className="footer-tagline">Studio de création audio<br /><em>pour la jeunesse</em></p>
+        <a href="mailto:clapeditions@gmail.com" className="footer-contact">
+          clapeditions@gmail.com
+        </a>
+        <p className="footer-legal">© Clap ! Studio — tous droits réservés</p>
+      </footer>
     </div>
   );
 };

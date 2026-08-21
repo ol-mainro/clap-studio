@@ -14,18 +14,28 @@ function App() {
   return (
     <AudioProvider>
       <Router>
-        <Layout>
-          <Routes>
-            <Route path='/' element={<Home />} />
-            <Route path='/services' element={<Services />} />
-            <Route path='/portfolio' element={<Portfolio />} />
-            <Route path='/about' element={<About />} />
-            <Route path='/contact' element={<Contact />} />
-            <Route path='/conjugarium' element={<Conjugarium />} />
-            <Route path='/conjugarium/pack' element={<ConjugariumPack />} />
-            <Route path='*' element={<Home />} />
-          </Routes>
-        </Layout>
+        <Routes>
+          {/* Minisite Conjugarium dedicated standalone pages */}
+          <Route path='/conjugarium' element={<Conjugarium />} />
+          <Route path='/conjugarium/pack' element={<ConjugariumPack />} />
+
+          {/* Standard Studio Website pages */}
+          <Route
+            path='/*'
+            element={
+              <Layout>
+                <Routes>
+                  <Route path='/' element={<Home />} />
+                  <Route path='/services' element={<Services />} />
+                  <Route path='/portfolio' element={<Portfolio />} />
+                  <Route path='/about' element={<About />} />
+                  <Route path='/contact' element={<Contact />} />
+                  <Route path='*' element={<Home />} />
+                </Routes>
+              </Layout>
+            }
+          />
+        </Routes>
         <AudioPlayer />
       </Router>
     </AudioProvider>
