@@ -25,7 +25,7 @@ export const trackNames: Record<string, TrackMeta> = {
     description: 'Gaby entre en scène et bouscule les règles.',
   },
   '/audio/Chap 3b - Intermède.mp3': {
-    title: 'Vers le batiment des verbes spéciaux',
+    title: 'Vers le bâtiment des verbes spéciaux',
     description: 'Une pause au cœur de l’aventure.',
   },
   '/audio/Chap 4 - Big E et Mister A.mp3': {
@@ -37,7 +37,7 @@ export const trackNames: Record<string, TrackMeta> = {
     description: 'Maximilien se laisse embarquer par trois séductrices.',
   },
   '/audio/Chap 6 - Raoul.mp3': {
-    title: 'Raoul : le verbe aller',
+    title: 'Chez Raoul : le verbe aller',
     description: 'Raoul, le gardien du verbe Aller, nous fait s’envoler avec lui.',
   },
   '/audio/Chap 7 - Conclusion.mp3': {

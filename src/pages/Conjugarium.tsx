@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Play, Pause, MusicNote } from '@phosphor-icons/react';
+import { Link } from 'react-router-dom';
+import { Play, Pause, MusicNote, DownloadSimple, LockKey } from '@phosphor-icons/react';
 import { useAudio } from '../context/AudioContext';
 import { trackNames } from '../data/trackNames';
 import type { Project } from '../data/projects';
@@ -31,6 +32,30 @@ export const Conjugarium = () => {
             <br />
             Dompter les verbes, un épisode à la fois.
           </p>
+
+          <div style={{ marginTop: '1.5rem' }}>
+            <Link
+              to="/conjugarium/pack"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                padding: '0.75rem 1.5rem',
+                background: 'linear-gradient(135deg, rgba(139, 92, 246, 0.3) 0%, rgba(236, 72, 153, 0.3) 100%)',
+                border: '1px solid rgba(168, 85, 247, 0.5)',
+                borderRadius: '0.75rem',
+                color: '#ffffff',
+                fontWeight: 600,
+                textDecoration: 'none',
+                transition: 'all 0.2s ease',
+                boxShadow: '0 4px 12px rgba(139, 92, 246, 0.2)'
+              }}
+            >
+              <LockKey size={20} />
+              <span>Accès Espace Pack MP3 (Protégé)</span>
+              <DownloadSimple size={18} />
+            </Link>
+          </div>
         </div>
       </header>
 
