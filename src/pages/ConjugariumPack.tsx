@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   LockKey,
   DownloadSimple,
@@ -15,15 +14,10 @@ import {
 import { validatePackPassword } from '../config/passwords';
 import { PACK_TRACKS, PACK_ZIP_URL, PACK_ZIP_SIZE } from '../data/conjugariumPackData';
 import { useAudio } from '../context/AudioContext';
-import { WaveDrips } from '../components/WaveDrips';
 import type { Project } from '../data/projects';
 import './ConjugariumPack.css';
 
 const AUTH_STORAGE_KEY = 'conjugarium_pack_unlocked';
-
-const ClapLogo = ({ size = 90 }: { size?: number }) => (
-  <img src="/images/clap-logo.png" alt="Clap !" width={size} height={size} style={{ display: 'block' }} />
-);
 
 export const ConjugariumPack = () => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
@@ -49,7 +43,7 @@ export const ConjugariumPack = () => {
       setErrorMsg('');
       sessionStorage.setItem(AUTH_STORAGE_KEY, 'true');
     } else {
-      setErrorMsg('Mot de passe incorrect. Veuillez réessayer ou contacter l’administrateur.');
+      setErrorMsg('Mot de passe incorrect. Veuillez réessayer.');
     }
   };
 
@@ -74,23 +68,9 @@ export const ConjugariumPack = () => {
   const categories = ['Tous', 'Version Intégrale', 'Chansons', 'Conte'];
 
   return (
-    <div className="pack-page-root">
-      {/* ── Header ── */}
-      <header className="site-header">
-        <Link to="/" style={{ textDecoration: 'none' }}>
-          <ClapLogo size={90} />
-        </Link>
-        <p className="site-tagline">
-          Aventures audio & podcasts<br />
-          <span className="site-tagline-accent">pour les enfants</span>
-        </p>
-      </header>
-
-      <WaveDrips color="#0D1B2E" bgColor="#FFFFFF" />
-
-      {/* ── Content Section (Navy #0D1B2E) ── */}
-      <main className="content-section">
-        <div className="content-inner">
+    <div className="pack-standalone-root">
+      <main className="pack-main-container">
+        <div className="pack-inner-content">
           {!isAuthenticated ? (
             // ================= LOCKED AUTH GATE =================
             <div className="auth-card">
@@ -125,10 +105,6 @@ export const ConjugariumPack = () => {
                   Déverrouiller l'accès
                 </button>
               </form>
-
-              <div className="auth-back-link">
-                <Link to="/conjugarium">← Retour à la page Le Conjugarium</Link>
-              </div>
             </div>
           ) : (
             // ================= UNLOCKED EXPLORER =================
@@ -280,42 +256,6 @@ export const ConjugariumPack = () => {
           )}
         </div>
       </main>
-
-      <WaveDrips color="#FFFFFF" bgColor="#0D1B2E" />
-
-      {/* ── About Section ── */}
-      <section className="about-section">
-        <div className="about-inner">
-          <h2 className="about-title">
-            La Conjugaison en <span className="about-highlight">BD</span><br />
-            et en Musique&nbsp;!
-          </h2>
-          <p className="about-text">
-            Vous avez remarqué comme les enfants retiennent facilement les chansons qu'ils aiment&nbsp;? Et si la conjugaison devenait aussi simple et amusante à mémoriser&nbsp;?
-          </p>
-          <p className="about-text">
-            C'est exactement ce que propose <strong>Bienvenue au Conjugarium</strong>, une bande dessinée qui révolutionne l'apprentissage des conjugaisons à travers un conte musical rempli d'humour et de fantaisie.
-          </p>
-          <p className="about-text">
-            Imaginez un univers décalé, un peu à la manière de <em>Charlie et la chocolaterie</em>, où vous visiterez une fabrique extraordinaire&nbsp;: le Conjugarium. Avec Bertille, Nono et Ali, vous découvrirez un monde fascinant où la conjugaison est une affaire de musique&nbsp;!
-          </p>
-          <p className="about-text">
-            Le résultat&nbsp;? Une méthode irrésistible qui permet de maîtriser ces redoutables conjugaisons, une bonne fois pour toutes&nbsp;!
-          </p>
-        </div>
-      </section>
-
-      <WaveDrips color="#FFD100" bgColor="#FFFFFF" />
-
-      {/* ── Footer ── */}
-      <footer className="site-footer">
-        <ClapLogo size={72} />
-        <p className="footer-tagline">Studio de création audio<br /><em>pour la jeunesse</em></p>
-        <a href="mailto:clapeditions@gmail.com" className="footer-contact">
-          clapeditions@gmail.com
-        </a>
-        <p className="footer-legal">© Clap ! Studio — tous droits réservés</p>
-      </footer>
     </div>
   );
 };
