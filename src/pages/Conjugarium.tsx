@@ -43,7 +43,7 @@ export const Conjugarium = () => {
         <div className="content-inner">
           <div className="project-hero">
             <img
-              src="/images/pochette-carre.jpeg"
+              src="/images/CJG_Pochette.png"
               alt="Le Conjugarium — couverture"
               className="project-cover"
             />
